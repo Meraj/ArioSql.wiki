@@ -1,4 +1,17 @@
-for creating a database simply use CreateDatabase Class in your MainActivity, see below :
+for creating a database simply use CreateDatabase Class in your MainActivity
+
+```kotlin
+val database = CreateDatabase(applicationContext)
+database.version(1) // set Database Version for updating database in future
+database.database("myNewDatabase") // Database Name
+database.table("table_one") // new Table 
+database.column("id","INTEGER PRIMARY KEY AUTOINCREMENT") // table_one column
+database.column("contact_number","BIGINT (256)") // table_one column
+database.column("contact_name","VARCHAR (255)") // table_one column
+database.init() // initialize Database
+```
+
+Example :
 ```kotlin
         val database = CreateDatabase(applicationContext)
         database
@@ -13,3 +26,4 @@ for creating a database simply use CreateDatabase Class in your MainActivity, se
                     .column("text_message","VARCHAR (255)") // table_two column
                 .init() // initialize Database
 ```
+
