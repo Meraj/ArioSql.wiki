@@ -1,5 +1,5 @@
-you can create a database with this library too !
-and you can update your database structure in future !
+you can create a database with this library too ! \
+and you can update your database structure in future ! \
 at the first step ,lets define CreateDatabase Class
 
 
@@ -22,19 +22,19 @@ we have our database now, and this database need some tables, for setting a new 
 database.table("my_table_name") // database table as String
 ```
 ### columns / add new columns to our table
-our table need some columns ,right ?
+our table need some columns ,right ? \
 for adding unique id for each row in your table use like : 
 ```kotlin
 database.id()
 ```
-its add a column named "id" to your column ,that give your rows unique id for each
-now let`s add other columns 
+its add a column named "id" to your table,that give your rows unique id for each \
+now let`s add other columns \
 for adding columns do like : 
 ```kotlin
 database.column("my_new_column",CreateDatabase.VARCHAR) // set column name And sql data type for it
 ```
-you can use ArioSql to get database data types, without be worry about you write it correct or not ;)
-there is 13 different data type that you can get like : CreateDatabase.VARCHAR or .....
+you can use ArioSql to get database data types, without be worry about you write it correct or not ;) \
+there is 13 different data type that you can get like : CreateDatabase.VARCHAR or ..... [(data types list)](https://github.com/MerajV/AndroidQueryBuilder/wiki/Data-Types-List) \
 if you want to include your customized data types with default value ,Null or Not Null you can write it your self ,like below : 
 ```kotlin
 database.column("new_buddy","VARCHAR (256) NOT NULL")
