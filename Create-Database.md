@@ -51,8 +51,7 @@ when you update a row, updated_at column of that row will automatically update t
 ### upgrade your database
 sometimes maybe you want to upgrade your app database and add new columns to created tables or ...
 if in your next app version you want to upgrade your database you can use upgradeRaw() function to do it
-when app launch ArioSql check current created database version and your selected version
-if the number you choose for your database in greater will run upgrade database query that you want
+when app launch ArioSql check current created database version and your selected [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database#version--set-database-version-optional) if the number you choose for your database in greater will run upgrade database query that you want
 for write your custom upgrade query write : 
 ```kotlin
 database.upgradeRaw("DROP TABLE IF EXISTS my_table_name")
@@ -99,12 +98,12 @@ database
 #### for table "persons" : 
 * unique id column will add auto
 * timestamp feature is enables
-* a custom query will be run in next database version
+* a custom query will be run in [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database#version--set-database-version-optional) version
 #### for table "person_jobs" : 
 * unique id column will add auto
 * timestamp feature is enables
-* in next database version table will be deleted and reCreate
+* in next [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database#version--set-database-version-optional) table will be deleted and reCreate
 #### for table "job_list" : 
 * unique id column will add auto
 * timestamp feature is DISABLED
-* in next database version NOTHING will happen !
+* in next [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database#version--set-database-version-optional) NOTHING will happen !
