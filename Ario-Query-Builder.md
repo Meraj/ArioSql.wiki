@@ -37,7 +37,8 @@ cursor.getString(0) // return column one value
 val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generate a array from cursor
 row[0][0] // return column one value
 ```
-first() method return cursor 
+**first() method return cursor **
+[convert Cursor to Array method](#-convert-cursor-to-array)
 ## ▶️ get multiple rows
 for getting multiple rows use : 
 ```kotlin
@@ -50,7 +51,8 @@ val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generat
 row[0][0] // return first row column one value
 row[1][0] // return second row column one value
 ```
-get() method return cursor 
+**get() method return cursor **
+[convert Cursor to Array method](#-convert-cursor-to-array)
 ## 🔵 Select
 * [select](#select-1)
 * [select with custom raw](#select-with-custom-raw)
