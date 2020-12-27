@@ -1,4 +1,4 @@
-Ario Query Builder is similar to laravel query builder 
+Ario Query Builder is similar to laravel query builder \
 at the first step we need to define ArioQueryBuilder Class 
 ```kotlin
 val arioQB = ArioQueryBuilder(context,"my new database name")
@@ -7,11 +7,29 @@ and then we need to define or table that we are going to run queries for it
 ```kotlin
 arioQB.table("persons") 
 ```
-* [select](#Select)
+---
+# List of Options
+* [select](#select)
+* [where](#where)
+* [limit](#limit)
+* [orderBy](#orderby)
+* [count rows](#count-rows)
+* [row exists/doesntExist](#row-existsdoesntexist)
+* [first - get a single row](##get-single-row)
+* [get - get multiple rows](#get-multiple-rows)
+* [insert](#insert)
+* [update row/rows](#update-rowrows)
+* [delete row/rows](#delete-rowrows)
+* [insert](#insert)
+* [paginate](#paginate)
+* [run a custom query](#run-custom-query---rawquery)
+* [auto convert Cursor to Array](#convert-cursor-to-array)
+* [build and get query as String](#get-query-as-string)
+---
 now let`s explain how it work \
 ## Select
-* [select]()
-* [select with custom raw]()
+* [select](#select-1)
+* [select with custom raw](#select-with-custom-raw)
 #### select
 for select specific column ,just use select() function
 ```kotlin
@@ -32,11 +50,11 @@ arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
 ```
 
 ## where
-* [where and orWhere]
-* [where with operation]
-* [whereNull/whereNotNull And orWhereNull/orWhereNotNull]
-* [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween]
-* [whereRaw and orWhereRaw]
+* [where and orWhere](#where-and-orwhere)
+* [where with operation](#where-with-operation)
+* [whereNull/whereNotNull And orWhereNull/orWhereNotNull](#wherenullwherenotnull-and-orwherenullorwherenotnull)
+* [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween](#wherebetweenwherenotbetween-and-orwherebetweenorwherenotbetween)
+* [whereRaw and orWhereRaw](#whereraw-and-orwhereraw)
 
 
 #### where and orWhere
@@ -217,13 +235,19 @@ rows[1][1] // second row and second column
 ....
 ```
 ---
-### get Query as String
+### build and get query as String
 if you want to build queries and get theme as string to use your self ,you can do : 
 ```kotlin
 arioQB.buildQuery(ArioQueryBuilder.INSERT) // return string
 arioQB.buildQuery(ArioQueryBuilder.GET) // return string
 arioQB.buildQuery(ArioQueryBuilder.UPDATE) // return string
 arioQB.buildQuery(ArioQueryBuilder.DELETE)  // return string
+```
+
+
+### get last executed Query 
+```kotlin
+arioQB.lastExecutedQuery() // return string
 ```
 ### return db connection
 ```kotlin
