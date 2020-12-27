@@ -1,6 +1,7 @@
 you can create a database with this library too ! \
 and you can update your database structure in future ! \
-at the first step ,lets define CreateDatabase Class
+ArioDatabase class handle work for creating database
+at the first step ,lets define ArioDatabase Class
 
 
 ok, now lets explain 
@@ -72,7 +73,7 @@ and done your database created
 
 ## 🟩 A Simple Example
 ```kotlin
-val database = CreateDatabase(context)
+val database = ArioDatabase(context)
 
 database
      .dbName("database_name") // set database name
