@@ -1,0 +1,243 @@
+Ario Query Builder is similar to laravel query builder 
+at the first step we need to define ArioQueryBuilder Class 
+```kotlin
+val arioQB = ArioQueryBuilder(context,"my new database name")
+```
+and then we need to define or table that we are going to run queries for it
+```kotlin
+arioQB.table("persons") 
+```
+* [select](#Select)
+now let`s explain how it work \
+## Select
+* [select]()
+* [select with custom raw]()
+#### select
+for select specific column ,just use select() function
+```kotlin
+arioQB.select("person_name") // for get a single column
+arioQB.select(arrayOf("person_name","phone_number")) // for get a multiple column
+arioQB.select("person_name").addSelect("phone_number") // this work too
+```
+addSelect is for the time that you write your query and want to add another column/columns \
+
+
+#### select with custom raw
+Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression ,use : 
+```kotlin
+arioQB.selectRaw("count(*) as persons_count, person_name")
+arioQB.selectRaw("id * ? as new_id,arrayOf("55")) // binding params for prevent sql injection
+// Or 
+arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
+```
+
+## where
+* [where and orWhere]
+* [where with operation]
+* [whereNull/whereNotNull And orWhereNull/orWhereNotNull]
+* [whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween]
+* [whereRaw and orWhereRaw]
+
+
+#### where and orWhere
+for where statements you can use where function
+```kotlin
+arioQB.where("person_name","jafar")
+arioQB.where("person_name","jafar").where("id","5") // where person_name = jafar AND id = 5
+```
+OrWhere : 
+```kotlin
+arioQB.where("person_name","jafar").orWhere("id","5") // where person_name = jafar OR id = 5
+```
+
+
+#### where with operation
+using operation in where statements ,for example LIKE and etc
+```kotlin
+arioQB.where("id","<","5")
+arioQB.where("person_name","LIKE","%jafar%")
+```
+also orWhere with operation : 
+```kotlin
+arioQB.where("id","<","5").orWhere("id",">","50")
+arioQB.where("person_name","LIKE","%ario%").orWhere("person_name","LIKE","%a name%")
+```
+
+#### whereNull/whereNotNull And orWhereNull/orWhereNotNull
+maybe you want to search in database and found null columns or maybe you want search for NOT Null columns
+```kotlin
+arioQB.whereNull("phone_number") // search in phone_number column and get the rows that phone_number is null
+arioQB.whereNotNull("phone_number") // search in phone_number column and get the rows that phone_number is NOT Null
+```
+and also : 
+```kotlin
+arioQB.where("id",">","5").orWhereNull("phone_number")
+arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number")
+```
+
+#### whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween
+maybe you want to get columns that they values are between 2 number you use : 
+```kotlin
+arioQB.whereBetween("id","3","6") // rows that id column is between 3 and 6
+arioQB.whereNotBetween ("id","3","6") // rows that id column is NOT between 3 and 6
+```
+and with OR : 
+```kotlin
+arioQB.where("id",">","5").orWhereNull("phone_number").orWhereBetween("id","3","6")
+arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").orWhereNotBetween("id","3","6")
+```
+
+#### whereRaw and orWhereRaw
+maybe you want to execute your custom sql query in where
+```kotlin
+arioQB.whereRaw("id > 50")
+arioQB.whereRaw("id > ?",arrayOf("50")) // binding params for prevent sql injection
+```
+using or : 
+```kotlin
+arioQB.where("person_name","ario").orWhereRaw("id > 50")
+arioQB.where("person_name","ario").orWhereRaw("id > ?",arrayOf("50")) // binding params for prevent sql injection
+```
+
+## limit
+limit rows : 
+```kotlin
+arioQB.limit(5) // select 5 rows
+arioQB.limit(5,50) // select 5 rows and Offset (get 5 rows after 50 rows passed) 
+```
+limit(limit :Int, offset :Int)
+
+
+## orderBy
+for sorting rows : 
+```kotlin
+arioQB.orderBy("id") // sorting DESCENDING by the "id" column
+arioQB.orderBy("id","DESC") // sorting DESCENDING by the "id" column
+arioQB.orderBy("id","ASC") // sorting ascending by the "id" column
+```
+custom order by query
+```kotlin
+arioQB.orderByRaw("phone_number - id DESC") 
+```
+## count rows
+for counting rows use : 
+```kotlin
+arioQB.count()
+```
+
+## row exists/doesntExist
+check if a row exist or Does NOT exist
+
+```kotlin
+arioQB.where("id","5").exists() // return true if exist
+arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
+```
+## get single row
+for get a single row use : 
+```kotlin
+arioQB.first() 
+```
+
+## get multiple rows
+for getting multiple rows use : 
+```kotlin
+arioQB.get()
+```
+
+## insert 
+for insert data into table use : 
+arioQB.insert("phone_number","09120000000") 
+arioQB.insert(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
+## update row/rows
+for update row/rows use : 
+```kotlin
+arioQB.update("phone_number","0")
+arioQB.where("id","6").update("person_name","nikita")
+
+arioQB.update(arrayOf("person_name","phone_number"),arrayOf("new name","0013333333"))
+arioQB.where("id","6").update(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
+``` 
+
+## delete row/rows
+delete row/rows  : 
+```kotlin
+arioQB.delete() // delete all rows
+arioQB.where("id","6").delete()
+arioQB.whereNull("person_name").delete()
+```
+## paginate
+pagination system implement paginate in your app
+and it return ArioPaginate Class wich is a model and have 3 variable
+* totalPages -> Int
+* Rows -> Cursor
+* currentPage -> Int
+paginate() function in ArioQueryBuilder get 2 parameter
+1. results per page -> Int
+2. current Page -> Int - Nullable (default page = 1)
+
+```kotlin
+val pagination = arioQB.paginate(5) // 5 results per page - current page = 1
+pagination.totalPages // return total pages as Int
+pagination.Rows // return current page rows as Cursor
+pagination.currentPage // return currentPage as Int
+```
+
+another example : 
+```kotlin
+val pagination = arioQB.paginate(5,2) // 5 results per page - current page = 2
+pagination.totalPages // return total pages as Int
+pagination.Rows // return current page rows as Cursor
+pagination.currentPage // return currentPage as Int
+```
+
+## run custom query - rawQuery
+for running custom query : 
+```kotlin
+arioQB.rawQuery("SELECT * FROM table_name WHERE id = 5")
+arioQB.rawQuery("SELECT * FROM table_name WHERE id = ?",arrayOf("5")) // binding params to prevent sql injection
+```
+
+
+---
+### convert Cursor to Array 
+if you don`t want to make a model and manage cursor manual you convertCursorToArray function \
+wich convert Cursor to a String Array \
+```kotlin
+val rows = ArioQueryBuilder.convertCursorToArray(Cursor) // return Array<Array<String>>
+rows[0] // first row
+rows[0][0] // first row and first column
+rows[0][1] // first row and second column
+... 
+
+rows[1] // second row
+rows[1][0] // second row and first column
+rows[1][1] // second row and second column
+....
+
+....
+```
+---
+### get Query as String
+if you want to build queries and get theme as string to use your self ,you can do : 
+```kotlin
+arioQB.buildQuery(ArioQueryBuilder.INSERT) // return string
+arioQB.buildQuery(ArioQueryBuilder.GET) // return string
+arioQB.buildQuery(ArioQueryBuilder.UPDATE) // return string
+arioQB.buildQuery(ArioQueryBuilder.DELETE)  // return string
+```
+### return db connection
+```kotlin
+arioQB.connection() // Return current database connection as SQLiteDatabase
+```
+### close connection to the database 
+for close current connection to the database 
+```kotlin
+arioQB.close()
+```
+### open connection to the database
+if you close the connection to the database manualy and want to execute sql queries again you have to reOpen connection to the database \
+but as default connection to the database is open since to define ArioQueryBuilder Class \
+and no need to run this function
+```kotlin
+arioQB.open()
+```
