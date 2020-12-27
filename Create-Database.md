@@ -100,11 +100,11 @@ database
 
 #### for table "persons" : 
 * unique id column will add auto
-* timestamp feature is enables
+* timestamp feature is enabled
 * a custom query will be run in [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database#-version--set-database-version-optional) version
 #### for table "person_jobs" : 
 * unique id column will add auto
-* timestamp feature is enables
+* timestamp feature is enabled
 * in next [database version](https://github.com/MerajV/AndroidQueryBuilder/wiki/Create-Database) table will be deleted and reCreate
 #### for table "job_list" : 
 * unique id column will add auto
