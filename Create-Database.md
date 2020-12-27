@@ -1,8 +1,10 @@
 you can create a database with this library too ! \
 and you can update your database structure in future ! \
-ArioDatabase class handle work for creating database
+ArioDatabase class handle work for creating database \
 at the first step ,lets define ArioDatabase Class
-
+```kotlin
+val database = ArioDatabase(context)
+```
 
 ok, now lets explain 
 ### 🔵 dbName / set database name (required)
