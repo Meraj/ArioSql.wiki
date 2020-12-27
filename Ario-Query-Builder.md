@@ -9,23 +9,22 @@ arioQB.table("persons")
 ```
 ---
 # List of Options
-* [first - get a single row](##get-single-row)
-* [get - get multiple rows](#get-multiple-rows)
-* [select](#select)
-* [where](#where)
-* [limit](#limit)
-* [orderBy](#orderby)
-* [count rows](#count-rows)
-* [row exists/doesntExist](#row-existsdoesntexist)
-* [insert](#insert)
-* [update row/rows](#update-rowrows)
-* [delete row/rows](#delete-rowrows)
-* [insert](#insert)
-* [paginate](#paginate)
-* [run a custom query](#run-custom-query---rawquery)
-* [auto convert Cursor to Array](#convert-cursor-to-array)
-* [build and get query as String](#build-and-get-query-as-string)
-* [get last executed query](#get-last-executed-query)
+* [first - get a single row](#1%EF%B8%8F⃣-get-single-row)
+* [get - get multiple rows](#%EF%B8%8F-get-multiple-rows)
+* [select](#-select)
+* [where](#-where)
+* [limit](#%EF%B8%8F-limit)
+* [orderBy](#%EF%B8%8F-orderby)
+* [count rows](#-count-rows)
+* [row exists/doesntExist](#-row-existsdoesntexist)
+* [insert](#-insert)
+* [update row/rows](#-update-rowrows)
+* [delete row/rows](#-delete-rowrows)
+* [paginate](#-paginate)
+* [run a custom query](#%EF%B8%8F-run-custom-query---rawquery)
+* [auto convert Cursor to Array](#-convert-cursor-to-array)
+* [build and get query as String](#%EF%B8%8F-build-and-get-query-as-string)
+* [get last executed query](#%EF%B8%8F-get-last-executed-query)
 ---
 now let`s explain how it work 
 
@@ -179,8 +178,10 @@ arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
 
 ## 🆕 insert 
 for insert data into table use : 
+```kotlin
 arioQB.insert("phone_number","09120000000") 
 arioQB.insert(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
+```
 return row unique ID ID successfull, - 1 otherwise 
 ## 🟦 update row/rows
 for update row/rows use : 
