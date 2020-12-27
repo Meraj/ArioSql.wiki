@@ -9,14 +9,14 @@ arioQB.table("persons")
 ```
 ---
 # List of Options
+* [first - get a single row](##get-single-row)
+* [get - get multiple rows](#get-multiple-rows)
 * [select](#select)
 * [where](#where)
 * [limit](#limit)
 * [orderBy](#orderby)
 * [count rows](#count-rows)
 * [row exists/doesntExist](#row-existsdoesntexist)
-* [first - get a single row](##get-single-row)
-* [get - get multiple rows](#get-multiple-rows)
 * [insert](#insert)
 * [update row/rows](#update-rowrows)
 * [delete row/rows](#delete-rowrows)
@@ -32,15 +32,26 @@ now let`s explain how it work
 ## get single row
 for get a single row use : 
 ```kotlin
-arioQB.first() 
+val cursor = arioQB.first()  // return cursor
+cursor.getString(0) // return column one value
+// OR use : 
+val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generate a array from cursor
+row[0][0] // return column one value
 ```
-return cursor 
+first() method return cursor 
 ## get multiple rows
 for getting multiple rows use : 
 ```kotlin
-arioQB.get()
+val cursor = arioQB.get() // return cursor
+while(cursor.moveToNext()){
+cursor.getString(0) // return column one value
+}
+// OR use :
+val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generate a array from cursor
+row[0][0] // return first row column one value
+row[1][0] // return second row column one value
 ```
-return cursor 
+get() method return cursor 
 ## Select
 * [select](#select-1)
 * [select with custom raw](#select-with-custom-raw)
