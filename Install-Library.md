@@ -11,6 +11,6 @@ allprojects {
 Step Two : 
 ```gradle
 dependencies {
-	        implementation 'com.github.MerajV:AndroidQueryBuilder:0.27'
+	        implementation 'com.github.MerajV:AndroidQueryBuilder:v0.3.22'
              }
 ```
