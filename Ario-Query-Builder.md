@@ -37,7 +37,7 @@ cursor.getString(0) // return column one value
 val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generate a array from cursor
 row[0][0] // return column one value
 ```
-**first() method return cursor **
+> first() method return cursor
 
 [convert Cursor to Array method](#-convert-cursor-to-array)
 ## ▶️ get multiple rows
@@ -52,7 +52,7 @@ val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generat
 row[0][0] // return first row column one value
 row[1][0] // return second row column one value
 ```
-**get() method return cursor **
+> get() method return cursor
 
 [convert Cursor to Array method](#-convert-cursor-to-array)
 ## 🔵 Select
@@ -61,9 +61,9 @@ row[1][0] // return second row column one value
 #### select
 for select specific column ,just use select() function
 ```kotlin
-arioQB.select("person_name") // for get a single column
-arioQB.select(arrayOf("person_name","phone_number")) // for get a multiple column
-arioQB.select("person_name").addSelect("phone_number") // this work too
+arioQB.select("person_name").first() // for get a single column
+arioQB.select(arrayOf("person_name","phone_number")).first() // for get a multiple column
+arioQB.select("person_name").addSelect("phone_number").first() // this work too
 ```
 addSelect is for the time that you write your query and want to add another column/columns \
 
@@ -71,10 +71,10 @@ addSelect is for the time that you write your query and want to add another colu
 #### select with custom raw
 Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression ,use : 
 ```kotlin
-arioQB.selectRaw("count(*) as persons_count, person_name")
-arioQB.selectRaw("id * ? as new_id",arrayOf("55")) // binding params for prevent sql injection
+arioQB.selectRaw("count(*) as persons_count, person_name").first()
+arioQB.selectRaw("id * ? as new_id",arrayOf("55")).first() // binding params for prevent sql injection
 // Or 
-arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
+arioQB.select("person_name").addSelectRaw("count(*) as persons_count").first()
 ```
 
 ## 🟣 where
@@ -88,68 +88,68 @@ arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
 #### where and orWhere
 for where statements you can use where function
 ```kotlin
-arioQB.where("person_name","jafar")
-arioQB.where("person_name","jafar").where("id","5") // where person_name = jafar AND id = 5
+arioQB.where("person_name","jafar").first()
+arioQB.where("person_name","jafar").where("id","5").get() // where person_name = jafar AND id = 5
 ```
 OrWhere : 
 ```kotlin
-arioQB.where("person_name","jafar").orWhere("id","5") // where person_name = jafar OR id = 5
+arioQB.where("person_name","jafar").orWhere("id","5").first() // where person_name = jafar OR id = 5
 ```
 
 
 #### where with operation
 using operation in where statements ,for example LIKE and etc
 ```kotlin
-arioQB.where("id","<","5")
-arioQB.where("person_name","LIKE","%jafar%")
+arioQB.where("id","<","5").get()
+arioQB.where("person_name","LIKE","%jafar%").get()
 ```
 also orWhere with operation : 
 ```kotlin
-arioQB.where("id","<","5").orWhere("id",">","50")
-arioQB.where("person_name","LIKE","%ario%").orWhere("person_name","LIKE","%a name%")
+arioQB.where("id","<","5").orWhere("id",">","50").get()
+arioQB.where("person_name","LIKE","%ario%").orWhere("person_name","LIKE","%a name%").get()
 ```
 
 #### whereNull/whereNotNull And orWhereNull/orWhereNotNull
 maybe you want to search in database and found null columns or maybe you want search for NOT Null columns
 ```kotlin
-arioQB.whereNull("phone_number") // search in phone_number column and get the rows that phone_number is null
-arioQB.whereNotNull("phone_number") // search in phone_number column and get the rows that phone_number is NOT Null
+arioQB.whereNull("phone_number").get() // search in phone_number column and get the rows that phone_number is null
+arioQB.whereNotNull("phone_number").get() // search in phone_number column and get the rows that phone_number is NOT Null
 ```
 and also : 
 ```kotlin
-arioQB.where("id",">","5").orWhereNull("phone_number")
-arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number")
+arioQB.where("id",">","5").orWhereNull("phone_number").get()
+arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").get()
 ```
 
 #### whereBetween/whereNotBetween and orWhereBetween/orWhereNotBetween
 maybe you want to get columns that they values are between 2 number you use : 
 ```kotlin
-arioQB.whereBetween("id","3","6") // rows that id column is between 3 and 6
-arioQB.whereNotBetween ("id","3","6") // rows that id column is NOT between 3 and 6
+arioQB.whereBetween("id","3","6").get() // rows that id column is between 3 and 6
+arioQB.whereNotBetween ("id","3","6").get() // rows that id column is NOT between 3 and 6
 ```
 and with OR : 
 ```kotlin
-arioQB.where("id",">","5").orWhereNull("phone_number").orWhereBetween("id","3","6")
-arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").orWhereNotBetween("id","3","6")
+arioQB.where("id",">","5").orWhereNull("phone_number").orWhereBetween("id","3","6").get()
+arioQB.where("person_name","LIKE","%ario%").orWhereNotNull("phone_number").orWhereNotBetween("id","3","6").get()
 ```
 
 #### whereRaw and orWhereRaw
 maybe you want to execute your custom sql query in where
 ```kotlin
-arioQB.whereRaw("id > 50")
-arioQB.whereRaw("id > ?",arrayOf("50")) // binding params for prevent sql injection
+arioQB.whereRaw("id > 50").get()
+arioQB.whereRaw("id > ?",arrayOf("50")).get() // binding params for prevent sql injection
 ```
 using or : 
 ```kotlin
-arioQB.where("person_name","ario").orWhereRaw("id > 50")
-arioQB.where("person_name","ario").orWhereRaw("id > ?",arrayOf("50")) // binding params for prevent sql injection
+arioQB.where("person_name","ario").orWhereRaw("id > 50").get()
+arioQB.where("person_name","ario").orWhereRaw("id > ?",arrayOf("50")).get() // binding params for prevent sql injection
 ```
 
 ## ⚫️ limit
 limit rows : 
 ```kotlin
-arioQB.limit(5) // select 5 rows
-arioQB.limit(5,50) // select 5 rows and Offset (get 5 rows after 50 rows passed) 
+arioQB.limit(5).get() // select 5 rows
+arioQB.limit(5,50).get() // select 5 rows and Offset (get 5 rows after 50 rows passed) 
 ```
 limit(limit :Int, offset :Int)
 
@@ -157,20 +157,20 @@ limit(limit :Int, offset :Int)
 ## ⚪️ orderBy
 for sorting rows : 
 ```kotlin
-arioQB.orderBy("id") // sorting DESCENDING by the "id" column
-arioQB.orderBy("id","DESC") // sorting DESCENDING by the "id" column
-arioQB.orderBy("id","ASC") // sorting ascending by the "id" column
+arioQB.orderBy("id").get() // sorting DESCENDING by the "id" column
+arioQB.orderBy("id","DESC").get() // sorting DESCENDING by the "id" column
+arioQB.orderBy("id","ASC").get() // sorting ascending by the "id" column
 ```
 custom order by query
 ```kotlin
-arioQB.orderByRaw("phone_number - id DESC") 
+arioQB.orderByRaw("phone_number - id DESC").get()
 ```
 ## 🟤 count rows
 for counting rows use : 
 ```kotlin
 arioQB.count()
 ```
-
+> count rows and return Int
 ## 🔹 row exists/doesntExist
 check if a row exist or Does NOT exist
 
@@ -178,7 +178,8 @@ check if a row exist or Does NOT exist
 arioQB.where("id","5").exists() // return true if exist
 arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
 ```
-
+> exist() => if exist method return True
+> doesntExist() => if DOES NOT exist return True
 
 ## 🆕 insert 
 for insert data into table use : 
@@ -186,7 +187,7 @@ for insert data into table use :
 arioQB.insert("phone_number","09120000000") 
 arioQB.insert(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
 ```
-return row unique ID ID successfull, - 1 otherwise 
+> return row unique ID ID successfull, - 1 otherwise 
 ## 🟦 update row/rows
 for update row/rows use : 
 ```kotlin
@@ -196,7 +197,7 @@ arioQB.where("id","6").update("person_name","nikita")
 arioQB.update(arrayOf("person_name","phone_number"),arrayOf("new name","0013333333"))
 arioQB.where("id","6").update(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
 ``` 
-return true if successful 
+> return true if successful 
 ## 🔴 delete row/rows
 delete row/rows  : 
 ```kotlin
@@ -204,7 +205,7 @@ arioQB.delete() // delete all rows
 arioQB.where("id","6").delete()
 arioQB.whereNull("person_name").delete()
 ```
-return true if successful
+> return true if successful
 ## 🟨 paginate
 pagination system implement paginate in your app
 and it return ArioPaginate Class wich is a model and have 3 variable
@@ -236,7 +237,7 @@ for running custom query :
 arioQB.rawQuery("SELECT * FROM table_name WHERE id = 5")
 arioQB.rawQuery("SELECT * FROM table_name WHERE id = ?",arrayOf("5")) // binding params to prevent sql injection
 ```
-
+> return cursor
 
 ---
 ### 🔳 convert Cursor to Array 
@@ -257,6 +258,7 @@ rows[1][1] // second row and second column
 ....
 ```
 ---
+> return Array
 ### 〰️ build and get query as String
 if you want to build queries and get theme as string to use your self ,you can do : 
 ```kotlin
@@ -266,15 +268,17 @@ arioQB.buildQuery(ArioQueryBuilder.UPDATE) // return string
 arioQB.buildQuery(ArioQueryBuilder.DELETE)  // return string
 ```
 
-
+> return String
 ### 〰️ get last executed Query 
 ```kotlin
 arioQB.lastExecutedQuery() // return string
 ```
+> return String
 ### 〰️ return db connection
 ```kotlin
 arioQB.connection() // Return current database connection as SQLiteDatabase
 ```
+> return SQLiteDatabase
 ### 〰️ close connection to the database 
 for close current connection to the database 
 ```kotlin
