@@ -29,7 +29,7 @@ arioQB.table("persons")
 ---
 now let`s explain how it work 
 
-## get single row
+## 1️⃣ get single row
 for get a single row use : 
 ```kotlin
 val cursor = arioQB.first()  // return cursor
@@ -39,7 +39,7 @@ val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generat
 row[0][0] // return column one value
 ```
 first() method return cursor 
-## get multiple rows
+## ▶️ get multiple rows
 for getting multiple rows use : 
 ```kotlin
 val cursor = arioQB.get() // return cursor
@@ -52,7 +52,7 @@ row[0][0] // return first row column one value
 row[1][0] // return second row column one value
 ```
 get() method return cursor 
-## Select
+## 🔵 Select
 * [select](#select-1)
 * [select with custom raw](#select-with-custom-raw)
 #### select
@@ -74,7 +74,7 @@ arioQB.selectRaw("id * ? as new_id",arrayOf("55")) // binding params for prevent
 arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
 ```
 
-## where
+## 🟣 where
 * [where and orWhere](#where-and-orwhere)
 * [where with operation](#where-with-operation)
 * [whereNull/whereNotNull And orWhereNull/orWhereNotNull](#wherenullwherenotnull-and-orwherenullorwherenotnull)
@@ -142,7 +142,7 @@ arioQB.where("person_name","ario").orWhereRaw("id > 50")
 arioQB.where("person_name","ario").orWhereRaw("id > ?",arrayOf("50")) // binding params for prevent sql injection
 ```
 
-## limit
+## ⚫️ limit
 limit rows : 
 ```kotlin
 arioQB.limit(5) // select 5 rows
@@ -151,7 +151,7 @@ arioQB.limit(5,50) // select 5 rows and Offset (get 5 rows after 50 rows passed)
 limit(limit :Int, offset :Int)
 
 
-## orderBy
+## ⚪️ orderBy
 for sorting rows : 
 ```kotlin
 arioQB.orderBy("id") // sorting DESCENDING by the "id" column
@@ -162,13 +162,13 @@ custom order by query
 ```kotlin
 arioQB.orderByRaw("phone_number - id DESC") 
 ```
-## count rows
+## 🟤 count rows
 for counting rows use : 
 ```kotlin
 arioQB.count()
 ```
 
-## row exists/doesntExist
+## 🔹 row exists/doesntExist
 check if a row exist or Does NOT exist
 
 ```kotlin
@@ -177,12 +177,12 @@ arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
 ```
 
 
-## insert 
+## 🆕 insert 
 for insert data into table use : 
 arioQB.insert("phone_number","09120000000") 
 arioQB.insert(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
 return row unique ID ID successfull, - 1 otherwise 
-## update row/rows
+## 🟦 update row/rows
 for update row/rows use : 
 ```kotlin
 arioQB.update("phone_number","0")
@@ -192,7 +192,7 @@ arioQB.update(arrayOf("person_name","phone_number"),arrayOf("new name","00133333
 arioQB.where("id","6").update(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
 ``` 
 return true if successful 
-## delete row/rows
+## 🔴 delete row/rows
 delete row/rows  : 
 ```kotlin
 arioQB.delete() // delete all rows
@@ -200,7 +200,7 @@ arioQB.where("id","6").delete()
 arioQB.whereNull("person_name").delete()
 ```
 return true if successful
-## paginate
+## 🟨 paginate
 pagination system implement paginate in your app
 and it return ArioPaginate Class wich is a model and have 3 variable
 * totalPages -> Int
@@ -225,7 +225,7 @@ pagination.Rows // return current page rows as Cursor
 pagination.currentPage // return currentPage as Int
 ```
 
-## run custom query - rawQuery
+## ◻️ run custom query - rawQuery
 for running custom query : 
 ```kotlin
 arioQB.rawQuery("SELECT * FROM table_name WHERE id = 5")
@@ -234,7 +234,7 @@ arioQB.rawQuery("SELECT * FROM table_name WHERE id = ?",arrayOf("5")) // binding
 
 
 ---
-### convert Cursor to Array 
+### 🔳 convert Cursor to Array 
 if you don`t want to make a model and manage cursor manual you convertCursorToArray function \
 wich convert Cursor to a String Array \
 ```kotlin
@@ -252,7 +252,7 @@ rows[1][1] // second row and second column
 ....
 ```
 ---
-### build and get query as String
+### 〰️ build and get query as String
 if you want to build queries and get theme as string to use your self ,you can do : 
 ```kotlin
 arioQB.buildQuery(ArioQueryBuilder.INSERT) // return string
@@ -262,20 +262,20 @@ arioQB.buildQuery(ArioQueryBuilder.DELETE)  // return string
 ```
 
 
-### get last executed Query 
+### 〰️ get last executed Query 
 ```kotlin
 arioQB.lastExecutedQuery() // return string
 ```
-### return db connection
+### 〰️ return db connection
 ```kotlin
 arioQB.connection() // Return current database connection as SQLiteDatabase
 ```
-### close connection to the database 
+### 〰️ close connection to the database 
 for close current connection to the database 
 ```kotlin
 arioQB.close()
 ```
-### open connection to the database
+### 〰️ open connection to the database
 if you close the connection to the database manualy and want to execute sql queries again you have to reOpen connection to the database \
 but as default connection to the database is open since to define ArioQueryBuilder Class \
 and no need to run this function
