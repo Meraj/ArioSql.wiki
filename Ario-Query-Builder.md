@@ -27,7 +27,20 @@ arioQB.table("persons")
 * [build and get query as String](#build-and-get-query-as-string)
 * [get last executed query](#get-last-executed-query)
 ---
-now let`s explain how it work \
+now let`s explain how it work 
+
+## get single row
+for get a single row use : 
+```kotlin
+arioQB.first() 
+```
+return cursor 
+## get multiple rows
+for getting multiple rows use : 
+```kotlin
+arioQB.get()
+```
+return cursor 
 ## Select
 * [select](#select-1)
 * [select with custom raw](#select-with-custom-raw)
@@ -151,22 +164,13 @@ check if a row exist or Does NOT exist
 arioQB.where("id","5").exists() // return true if exist
 arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
 ```
-## get single row
-for get a single row use : 
-```kotlin
-arioQB.first() 
-```
 
-## get multiple rows
-for getting multiple rows use : 
-```kotlin
-arioQB.get()
-```
 
 ## insert 
 for insert data into table use : 
 arioQB.insert("phone_number","09120000000") 
 arioQB.insert(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
+return row unique ID ID successfull, - 1 otherwise 
 ## update row/rows
 for update row/rows use : 
 ```kotlin
@@ -176,7 +180,7 @@ arioQB.where("id","6").update("person_name","nikita")
 arioQB.update(arrayOf("person_name","phone_number"),arrayOf("new name","0013333333"))
 arioQB.where("id","6").update(arrayOf("person_name","phone_number"),arrayOf("ario","09120000000"))
 ``` 
-
+return true if successful 
 ## delete row/rows
 delete row/rows  : 
 ```kotlin
@@ -184,6 +188,7 @@ arioQB.delete() // delete all rows
 arioQB.where("id","6").delete()
 arioQB.whereNull("person_name").delete()
 ```
+return true if successful
 ## paginate
 pagination system implement paginate in your app
 and it return ArioPaginate Class wich is a model and have 3 variable
