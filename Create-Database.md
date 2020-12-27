@@ -61,7 +61,7 @@ database.upgradeRaw("DROP TABLE IF EXISTS my_table_name")
 ```
 if you want to delete the table and recreate it add : 
 ```kotlin
-database.justReCreateIt()
+database.inUpgradeReCreateIt()
 ```
 and done !
 in next version table will be deleted and reCreated
@@ -91,7 +91,7 @@ database
          .column("person_id",CreateDatabase.INT) // add a new column for "person_jobs" table
          .column("job_id",CreateDatabase.INT) // add a new column for "person_jobs" table
          .timestamp() // again enable timestamp feature
-         .justReCreateIt()
+         .inUpgradeReCreateIt()
       .table("job_list") // set new table name
          .id() // add unique id column for or table
          .column("job_title",CreateDatabase.VARCHAR) // add a new column for "person_jobs" table
