@@ -24,7 +24,8 @@ arioQB.table("persons")
 * [paginate](#paginate)
 * [run a custom query](#run-custom-query---rawquery)
 * [auto convert Cursor to Array](#convert-cursor-to-array)
-* [build and get query as String](#get-query-as-string)
+* [build and get query as String](#build-and-get-query-as-string)
+* [get last executed query](#get-last-executed-query)
 ---
 now let`s explain how it work \
 ## Select
