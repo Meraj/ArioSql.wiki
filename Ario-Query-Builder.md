@@ -38,6 +38,7 @@ val row = ArioQueryBuilder.convertCursorToArray(cursor) // automatically generat
 row[0][0] // return column one value
 ```
 **first() method return cursor **
+
 [convert Cursor to Array method](#-convert-cursor-to-array)
 ## ▶️ get multiple rows
 for getting multiple rows use : 
@@ -52,6 +53,7 @@ row[0][0] // return first row column one value
 row[1][0] // return second row column one value
 ```
 **get() method return cursor **
+
 [convert Cursor to Array method](#-convert-cursor-to-array)
 ## 🔵 Select
 * [select](#select-1)
