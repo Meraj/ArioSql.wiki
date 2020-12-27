@@ -178,7 +178,7 @@ check if a row exist or Does NOT exist
 arioQB.where("id","5").exists() // return true if exist
 arioQB.where("id","5").doesntExist() // return true if DOES NOT exist
 ```
-> exist() => if exist method return True
+> exist() => if exist method return True \
 > doesntExist() => if DOES NOT exist return True
 
 ## 🆕 insert 
