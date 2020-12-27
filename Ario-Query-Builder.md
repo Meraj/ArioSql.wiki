@@ -45,7 +45,7 @@ addSelect is for the time that you write your query and want to add another colu
 Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression ,use : 
 ```kotlin
 arioQB.selectRaw("count(*) as persons_count, person_name")
-arioQB.selectRaw("id * ? as new_id,arrayOf("55")) // binding params for prevent sql injection
+arioQB.selectRaw("id * ? as new_id",arrayOf("55")) // binding params for prevent sql injection
 // Or 
 arioQB.select("person_name").addSelectRaw("count(*) as persons_count")
 ```
