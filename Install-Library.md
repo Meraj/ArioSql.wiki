@@ -11,6 +11,6 @@ allprojects {
 Step Two : 
 ```gradle
 dependencies {
-	        implementation 'com.github.MerajV:AndroidQueryBuilder:v0.3.22'
+	        implementation 'com.github.Meraj:ArioSql:v0.3.22'
              }
 ```
