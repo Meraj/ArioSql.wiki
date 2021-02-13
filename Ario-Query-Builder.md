@@ -3,7 +3,7 @@ at the first step we need to define ArioQueryBuilder Class
 ```kotlin
 val arioQB = ArioQueryBuilder(context,"my new database name")
 ```
-and then we need to define or table that we are going to run queries for it
+and then we need to define our table that we are going to run queries for it
 ```kotlin
 arioQB.table("persons") 
 ```
