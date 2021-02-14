@@ -15,6 +15,7 @@ arioQB.table("persons")
 * [where](#-where)
 * [limit](#%EF%B8%8F-limit)
 * [orderBy](#%EF%B8%8F-orderby)
+* [group by](#-group-by)
 * [count rows](#-count-rows)
 * [row exists/doesntExist](#-row-existsdoesntexist)
 * [insert](#-insert)
@@ -164,6 +165,13 @@ arioQB.orderBy("id","ASC").get() // sorting ascending by the "id" column
 custom order by query
 ```kotlin
 arioQB.orderByRaw("phone_number - id DESC").get()
+```
+
+## 📁 group by
+for group :
+```kotlin
+arioQB.groupBy("column_one").get();
+arioQB.groupBy(arrayOf("column_one","column_two")).get();
 ```
 ## 🟤 count rows
 for counting rows use : 
