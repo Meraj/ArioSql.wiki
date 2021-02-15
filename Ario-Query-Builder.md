@@ -1,5 +1,5 @@
 Ario Query Builder is similar to laravel query builder \
-at the first step we need to define ArioQueryBuilder Class 
+In the first step, we need to define ArioQueryBuilder Class 
 ```kotlin
 val arioQB = ArioQueryBuilder(context,"my new database name")
 ```
@@ -180,7 +180,7 @@ arioQB.count()
 ```
 > count rows and return Int
 ## 🔹 row exists/doesntExist
-check if a row exist or Does NOT exist
+check if a row exists or Does NOT exist
 
 ```kotlin
 arioQB.where("id","5").exists() // return true if exist
@@ -293,7 +293,7 @@ for close current connection to the database
 arioQB.close()
 ```
 ### 〰️ open connection to the database
-if you close the connection to the database manualy and want to execute sql queries again you have to reOpen connection to the database \
+if you close the connection to the database manually and want to execute SQL queries again you have to reOpen connection to the database \
 but as default connection to the database is open since to define ArioQueryBuilder Class \
 and no need to run this function
 ```kotlin
