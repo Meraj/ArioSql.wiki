@@ -11,6 +11,6 @@ allprojects {
 Step Two : 
 ```gradle
 dependencies {
-	        implementation 'com.github.Meraj:ArioSql:v0.3.3'
+	        implementation 'com.github.Meraj:ArioSql:v0.3.4'
              }
 ```
